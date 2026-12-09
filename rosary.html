@@ -4057,6 +4057,7 @@ class RosaryApp {
   init() {
     this.setupWakeLock();
     this.applySettings();
+    this.migrateLegacyProgress();
     this.syncLanguageUI();
     this.syncPrayerModeUI();
     this.syncPrayerTypeUI();
@@ -4411,21 +4412,96 @@ class RosaryApp {
     this.renderWeeklyTracker();
   }
 
-  loadSavedProgress() {
+  // 기도 종류별 독립 저장 슬롯 유틸리티 (성모 묵주기도 'rosary' / 하느님 자비의 기도 'divine_mercy')
+  normalizePrayerType(prayerType = null) {
+    const raw = prayerType || this.currentPrayerType;
+    return raw === "divine_mercy" ? "divine_mercy" : "rosary";
+  }
+
+  getProgressStorageKey(prayerType = null) {
+    const type = this.normalizePrayerType(prayerType);
+    return `${this.storageKey}_${type}`;
+  }
+
+  getProgressDbRecordId(prayerType = null) {
+    const type = this.normalizePrayerType(prayerType);
+    return `current_${type}`;
+  }
+
+  // 기존 단일 저장 키(rosary_prayer_progress_v1)를 해당 기도 종류 전용 슬롯으로 1회 무손실 이관
+  migrateLegacyProgress() {
     try {
-      let raw = localStorage.getItem(this.storageKey);
+      let raw = null;
+      try {
+        raw = localStorage.getItem(this.storageKey);
+      } catch (e) {}
       if (!raw) {
-        raw = localStorage.getItem(this.storageKey + "_backup");
+        try {
+          raw = localStorage.getItem(this.storageKey + "_backup");
+        } catch (e) {}
       }
       if (!raw) {
-        raw = sessionStorage.getItem(this.storageKey);
+        try {
+          raw = sessionStorage.getItem(this.storageKey);
+        } catch (e) {}
       }
-      if (!raw) return null;
-      return JSON.parse(raw);
+      if (!raw) return;
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          const targetType = parsed.prayerType === "divine_mercy" ? "divine_mercy" : "rosary";
+          const targetKey = this.getProgressStorageKey(targetType);
+          let hasTarget = false;
+          try {
+            hasTarget = Boolean(
+              localStorage.getItem(targetKey) ||
+              localStorage.getItem(targetKey + "_backup") ||
+              sessionStorage.getItem(targetKey)
+            );
+          } catch (e) {}
+
+          if (!hasTarget) {
+            parsed.prayerType = targetType;
+            const serialized = JSON.stringify(parsed);
+            try { localStorage.setItem(targetKey, serialized); } catch (e) {}
+            try { localStorage.setItem(targetKey + "_backup", serialized); } catch (e) {}
+            try { sessionStorage.setItem(targetKey, serialized); } catch (e) {}
+          }
+        }
+      } catch (parseErr) {}
+
+      try { localStorage.removeItem(this.storageKey); } catch (e) {}
+      try { localStorage.removeItem(this.storageKey + "_backup"); } catch (e) {}
+      try { sessionStorage.removeItem(this.storageKey); } catch (e) {}
+    } catch (e) {}
+  }
+
+  loadSavedProgress(prayerType = null) {
+    this.migrateLegacyProgress();
+    const targetType = this.normalizePrayerType(prayerType);
+    const key = this.getProgressStorageKey(targetType);
+    const parseIfMatch = (rawStr) => {
+      if (!rawStr) return null;
+      const parsed = JSON.parse(rawStr);
+      if (!parsed || typeof parsed !== "object") return null;
+      const savedType = parsed.prayerType === "divine_mercy" ? "divine_mercy" : "rosary";
+      return savedType === targetType ? parsed : null;
+    };
+
+    try {
+      let raw = localStorage.getItem(key);
+      if (!raw) {
+        raw = localStorage.getItem(key + "_backup");
+      }
+      if (!raw) {
+        raw = sessionStorage.getItem(key);
+      }
+      return parseIfMatch(raw);
     } catch (e) {
       try {
-        const raw = localStorage.getItem(this.storageKey + "_backup") || sessionStorage.getItem(this.storageKey);
-        return raw ? JSON.parse(raw) : null;
+        const raw = localStorage.getItem(key + "_backup") || sessionStorage.getItem(key);
+        return parseIfMatch(raw);
       } catch (err) {
         return null;
       }
@@ -4433,8 +4509,13 @@ class RosaryApp {
   }
 
   // 저장된 진행 상황이 현재 유효한지(아직 미완료된 기도가 남아있는지) 안전 판별
-  isSavedProgressActive(saved) {
+  isSavedProgressActive(saved, expectedPrayerType = null) {
     if (!saved || typeof saved.stepIndex !== "number" || saved.stepIndex < 0) return false;
+    if (expectedPrayerType) {
+      const expected = this.normalizePrayerType(expectedPrayerType);
+      const actual = saved.prayerType === "divine_mercy" ? "divine_mercy" : "rosary";
+      if (actual !== expected) return false;
+    }
     
     // 해당 기도의 총 스텝 수 계산
     let totalSteps = 0;
@@ -4459,14 +4540,17 @@ class RosaryApp {
   }
 
   saveProgress() {
-    // 기도 화면에 머물고 있을 때 실시간 즉각 저장
+    // 기도 화면에 머물고 있을 때 실시간 즉각 저장 (기도 종류별 독립 슬롯)
     if (this.currentView !== "prayer") return;
     if (typeof this.currentIndex !== "number" || this.currentIndex < 0) return;
 
     const cur = this.steps[this.currentIndex];
     if (!cur) return;
+    const targetType = this.normalizePrayerType(this.currentPrayerType);
+    const key = this.getProgressStorageKey(targetType);
+    const dbRecordId = this.getProgressDbRecordId(targetType);
     const data = {
-      prayerType: this.currentPrayerType,
+      prayerType: targetType,
       mysteryKey: this.currentMysteryKey,
       stepIndex: this.currentIndex,
       section: cur.section,
@@ -4480,13 +4564,13 @@ class RosaryApp {
     const serialized = JSON.stringify(data);
     // 4중 무결점 안전 동시 저장 (Zero-Loss Storage: localStorage + backupKey + sessionStorage + IndexedDB)
     try {
-      localStorage.setItem(this.storageKey, serialized);
+      localStorage.setItem(key, serialized);
     } catch (e) {}
     try {
-      localStorage.setItem(this.storageKey + "_backup", serialized);
+      localStorage.setItem(key + "_backup", serialized);
     } catch (e) {}
     try {
-      sessionStorage.setItem(this.storageKey, serialized);
+      sessionStorage.setItem(key, serialized);
     } catch (e) {}
     try {
       if (window.indexedDB) {
@@ -4504,7 +4588,7 @@ class RosaryApp {
             const db = e.target.result;
             if (db.objectStoreNames.contains("progress")) {
               const tx = db.transaction("progress", "readwrite");
-              tx.objectStore("progress").put({ id: "current", data: data, updatedAt: Date.now() });
+              tx.objectStore("progress").put({ id: dbRecordId, prayerType: targetType, data: data, updatedAt: Date.now() });
             }
           } catch (err) {}
         };
@@ -4512,15 +4596,18 @@ class RosaryApp {
     } catch (e) {}
   }
 
-  clearProgress() {
+  clearProgress(prayerType = null) {
+    const targetType = this.normalizePrayerType(prayerType);
+    const key = this.getProgressStorageKey(targetType);
+    const dbRecordId = this.getProgressDbRecordId(targetType);
     try {
-      localStorage.removeItem(this.storageKey);
+      localStorage.removeItem(key);
     } catch (e) {}
     try {
-      localStorage.removeItem(this.storageKey + "_backup");
+      localStorage.removeItem(key + "_backup");
     } catch (e) {}
     try {
-      sessionStorage.removeItem(this.storageKey);
+      sessionStorage.removeItem(key);
     } catch (e) {}
     try {
       if (window.indexedDB) {
@@ -4538,7 +4625,7 @@ class RosaryApp {
             const db = e.target.result;
             if (db.objectStoreNames.contains("progress")) {
               const tx = db.transaction("progress", "readwrite");
-              tx.objectStore("progress").delete("current");
+              tx.objectStore("progress").delete(dbRecordId);
             }
           } catch (err) {}
         };
@@ -4886,15 +4973,16 @@ class RosaryApp {
     }
   }
 
-  // '기도 시작하기' 버튼 클릭 시: 진행 중인 이어하기 기록이 있는지 확인
+  // '기도 시작하기' 버튼 클릭 시: 현재 선택한 기도 종류의 진행 중인 이어하기 기록이 있는지 확인
   handleStartPrayerRequest() {
     try {
       if (this.currentPrayerType === "yeondo") {
         this.switchView("yeondo");
         return;
       }
-      const saved = this.loadSavedProgress();
-      const hasActiveProgress = this.isSavedProgressActive(saved);
+      const targetType = this.normalizePrayerType(this.currentPrayerType);
+      const saved = this.loadSavedProgress(targetType);
+      const hasActiveProgress = this.isSavedProgressActive(saved, targetType);
 
       if (hasActiveProgress) {
         // 이어할 기록이 있다면 덮어쓰기 방지 확인 모달 띄우기
@@ -4921,8 +5009,9 @@ class RosaryApp {
         this.switchView("yeondo");
         return;
       }
-      const saved = this.loadSavedProgress();
-      const hasActiveProgress = this.isSavedProgressActive(saved);
+      const targetType = this.normalizePrayerType(this.currentPrayerType);
+      const saved = this.loadSavedProgress(targetType);
+      const hasActiveProgress = this.isSavedProgressActive(saved, targetType);
 
       if (hasActiveProgress) {
         // 진행 중인 기도가 있으면 묵주 질문 없이 '이어서 / 처음부터' 초대형 2버튼 모달만 표시
@@ -5092,9 +5181,11 @@ class RosaryApp {
 
   // 십자가에 친구(親吻) 성스러운 시작 연출 후 기도 화면 진입
   startPrayer(skipKissOverlay = false) {
+    const targetPrayerType = this.normalizePrayerType(this.currentPrayerType);
     const proceed = () => {
       try {
-        this.clearProgress();
+        this.currentPrayerType = targetPrayerType;
+        this.clearProgress(targetPrayerType);
         this.sessionCompletedDecades = new Set();
 
         // 기도 지향 리마인더 동기화
@@ -5287,7 +5378,8 @@ showCrucifixKissOverlay(onComplete) {
     }
   }
 
-  continuePrayer(targetPrayerMode = null) {
+  continuePrayer(targetPrayerMode = null, targetPrayerType = null) {
+    const prayerType = this.normalizePrayerType(targetPrayerType || this.currentPrayerType);
     try {
       this.closeModals();
       const ko = document.getElementById("crucifixKissOverlay");
@@ -5299,7 +5391,7 @@ showCrucifixKissOverlay(onComplete) {
         ko.style.setProperty("z-index", "-1", "important");
       }
 
-      const saved = this.loadSavedProgress();
+      const saved = this.loadSavedProgress(prayerType);
       if (!saved) {
         this.startPrayer(true);
         return;
@@ -5410,7 +5502,7 @@ showCrucifixKissOverlay(onComplete) {
         if (!this.steps || this.steps.length === 0) {
           this.steps = this.buildCurrentSteps();
         }
-        const fallbackSaved = this.loadSavedProgress();
+        const fallbackSaved = this.loadSavedProgress(prayerType);
         const fallbackIdx = fallbackSaved ? parseInt(fallbackSaved.stepIndex, 10) : 0;
         const maxIdx = (this.steps && this.steps.length > 0) ? this.steps.length - 1 : 0;
         this.goToStep(Math.min(Math.max(0, isNaN(fallbackIdx) ? 0 : fallbackIdx), maxIdx), false);
@@ -7951,12 +8043,15 @@ showCrucifixKissOverlay(onComplete) {
     const restartBtn = document.getElementById("resumeRestartBtn");
     if (restartBtn) {
       restartBtn.addEventListener("click", () => {
-        this.clearProgress();
+        const targetType = this.normalizePrayerType(this.currentPrayerType);
+        this.clearProgress(targetType);
         this.sessionCompletedDecades = new Set();
 
     // 공동체 및 총 봉헌 단수 초기화
     // this.initCommunityStats();
-        this.setMystery(this.todayMysteryKey, false);
+        if (targetType !== "divine_mercy") {
+          this.setMystery(this.todayMysteryKey, false);
+        }
         this.goToStep(0);
         this.closeModals();
       });
@@ -10968,19 +11063,36 @@ function directStartPrayerAction() {
     window.__userModalOpened = true;
     closeAllModalsDirect();
 
+    var dmBtn = document.getElementById("btnPrayerTypeDivineMercy");
+    var targetType = (window.rosaryApp && typeof window.rosaryApp.normalizePrayerType === "function")
+      ? window.rosaryApp.normalizePrayerType(window.rosaryApp.currentPrayerType)
+      : ((window.rosaryApp && window.rosaryApp.currentPrayerType === "divine_mercy") || (dmBtn && dmBtn.classList.contains("active")) ? "divine_mercy" : "rosary");
+
     var saved = null;
     if (window.rosaryApp && typeof window.rosaryApp.loadSavedProgress === "function") {
-      saved = window.rosaryApp.loadSavedProgress();
+      saved = window.rosaryApp.loadSavedProgress(targetType);
     } else {
       try {
-        var raw = localStorage.getItem("rosary_prayer_progress_v1") || localStorage.getItem("rosary_prayer_progress_v1_backup") || sessionStorage.getItem("rosary_prayer_progress_v1");
-        if (raw) saved = JSON.parse(raw);
+        var slotKey = "rosary_prayer_progress_v1_" + targetType;
+        var raw = localStorage.getItem(slotKey) || localStorage.getItem(slotKey + "_backup") || sessionStorage.getItem(slotKey);
+        if (!raw) {
+          var legacyRaw = localStorage.getItem("rosary_prayer_progress_v1") || localStorage.getItem("rosary_prayer_progress_v1_backup") || sessionStorage.getItem("rosary_prayer_progress_v1");
+          if (legacyRaw) {
+            var legacyParsed = JSON.parse(legacyRaw);
+            var legacyType = (legacyParsed && legacyParsed.prayerType === "divine_mercy") ? "divine_mercy" : "rosary";
+            if (legacyType === targetType) saved = legacyParsed;
+          }
+        } else {
+          var slotParsed = JSON.parse(raw);
+          var slotType = (slotParsed && slotParsed.prayerType === "divine_mercy") ? "divine_mercy" : "rosary";
+          if (slotType === targetType) saved = slotParsed;
+        }
       } catch(e) {}
     }
 
     var hasActiveProgress = false;
     if (window.rosaryApp && typeof window.rosaryApp.isSavedProgressActive === "function") {
-      hasActiveProgress = window.rosaryApp.isSavedProgressActive(saved);
+      hasActiveProgress = window.rosaryApp.isSavedProgressActive(saved, targetType);
     } else if (saved && typeof saved.stepIndex === "number" && saved.stepIndex >= 0) {
       hasActiveProgress = true;
     }
