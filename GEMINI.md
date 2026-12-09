@@ -7,20 +7,17 @@
 
 이 폴더(`C:\antigravity\rosary-app`)는 **가톨릭 묵주기도 및 연도 웹앱** 전용 작업 공간입니다.
 
-## 1. 핵심 파일 구조 및 🚨 이중 동시 배포 파이프라인 (필수 준수)
+## 1. 핵심 파일 구조 및 🚨 단독 배포 파이프라인 (필수 준수)
 - **`rosary.html` (가장 중요 / 실제 서비스 본체):**
   - 모든 UI/기능 수정은 **`C:\antigravity\rosary-app\rosary.html`** 에 직접 적용합니다.
-- **🚨 배포 규칙 (Vercel 실운영 반영 누락 원천 방지):**
+- **🚨 단독 배포 규칙 (GitHub Pages: `https://no1korealtor.github.io/rosary-app/`):**
+  - `consult_diary` (`real_consult_diary`) 저장소와는 완전히 분리되었습니다. 더 이상 `consult_diary`에 복사하거나 배포하지 마세요.
   - 수정 후에는 항상 **`index.html`** 동기화가 필수입니다 (`copy /Y rosary.html index.html`).
-  - 현재 Vercel 실운영 도메인은 `consult_diary` 저장소(`C:\antigravity\real_consult_diary`)와 연동되어 있습니다.
-  - 따라서 배포 시에는 **반드시 아래 둘 중 하나를 실행하여 양쪽 저장소 모두 동시 배포**해야 합니다:
+  - 배포 시에는 아래 둘 중 하나를 실행합니다:
     1. **스크립트 실행 (가장 추천):** `cmd /c deploy_now.bat "커밋메시지"` (BypassSandbox: true)
     2. **직접 실행 시:**
        - `copy /Y rosary.html index.html`
-       - `git add -A; git commit -m "..."; git push origin main` (`rosary-app` 저장소)
-       - `copy /Y rosary.html C:\antigravity\real_consult_diary\rosary.html`
-       - `copy /Y rosary.html C:\antigravity\real_consult_diary\index.html`
-       - `git -C C:\antigravity\real_consult_diary commit -am "..."; git -C C:\antigravity\real_consult_diary push origin main`
+       - `git add -A; git commit -m "..."; git push origin main` (`rosary-app` 단독 저장소)
 
 ## 2. AI 에이전트 필수 주의사항 (깜빡임 및 오염 방지)
 1. **임시 파이썬 파일(`patch_*.py`, `check_*.py` 등) 생성 금지:**
