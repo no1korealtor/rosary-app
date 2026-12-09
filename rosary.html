@@ -117,14 +117,18 @@
       gap: 8px !important;
     }
     .intro-bottom-bar .intro-main-start-btn {
-      flex: 1.32 !important;
+      flex: 1.15 !important;
       width: auto !important;
       min-width: 0 !important;
-      padding-left: 12px !important;
-      padding-right: 12px !important;
+      padding: 0 12px !important;
+      gap: 6px !important;
+      font-size: 0.96rem !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
     }
     .intro-drive-start-btn {
-      flex: 0.95;
+      flex: 1;
+      min-width: 0;
       min-height: 54px;
       border-radius: 16px;
       border: 1.6px solid rgba(56, 189, 248, 0.65);
@@ -140,6 +144,7 @@
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28);
       white-space: nowrap;
+      overflow: hidden;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
     .intro-drive-start-btn:active {
@@ -912,7 +917,7 @@
               <span id="introDonationSub" class="tracker-mini-count" style="font-size: 0.75rem; color: var(--text-secondary); font-weight: normal;">100% 무료 · 광고 없는 기도 앱 개발자 응원</span>
             </div>
           </div>
-          <button type="button" id="btnIntroOpenDonation" class="tracker-mini-btn" style="background: rgba(243,198,105,0.16); border-color: rgba(243,198,105,0.35); color: var(--gold-primary);">응원하기 ❯</button>
+          <button type="button" id="btnIntroOpenDonation" class="tracker-mini-btn" style="background: rgba(243,198,105,0.16); border-color: rgba(243,198,105,0.35); color: var(--gold-primary); white-space: nowrap; flex-shrink: 0;">응원하기 ❯</button>
         </div>
 
         <div class="intro-bottom-spacer"></div>
@@ -922,8 +927,8 @@
       <!-- 플로팅 하단 메인 기도 시작 CTA 버튼 (일반 기도 / 드라이브 모드 분리) -->
       <footer class="intro-bottom-bar">
         <button type="button" id="btnStartPrayer" class="intro-main-start-btn" onclick="triggerStartPrayerSafely(event);" style="position:relative; z-index:100; cursor:pointer;">
-          <span class="start-rose-icon">🌹</span>
-          <span id="btnStartPrayerText">묵주기도 시작하기</span>
+          <span id="btnStartPrayerIcon" class="start-rose-icon">🌹</span>
+          <span id="btnStartPrayerText">묵주기도</span>
           <span class="start-arrow">❯</span>
         </button>
         <button type="button" id="btnStartDriveMode" class="intro-drive-start-btn" onclick="triggerStartDriveModeSafely(event);" style="position:relative; z-index:100; cursor:pointer;" aria-label="드라이브 모드 시작">
@@ -3830,6 +3835,7 @@ class RosaryApp {
 
       // 인트로 하단 시작 버튼
       btnStartPrayer: document.getElementById("btnStartPrayer"),
+      btnStartPrayerIcon: document.getElementById("btnStartPrayerIcon"),
       btnStartPrayerText: document.getElementById("btnStartPrayerText"),
       btnStartDriveMode: document.getElementById("btnStartDriveMode"),
       btnStartDriveModeText: document.getElementById("btnStartDriveModeText"),
@@ -4209,7 +4215,8 @@ class RosaryApp {
     if (isDm) {
       if (this.dom.introHeroTitle) this.dom.introHeroTitle.textContent = isEn ? "The Divine Mercy Chaplet" : "하느님 자비를 구하는 기도";
       if (this.dom.introHeroQuote) this.dom.introHeroQuote.textContent = isEn ? '"Jesus, I trust in You" (St. Faustina)' : '"예수님, 저는 당신께 의탁합니다" (성녀 파우스티나)';
-      if (this.dom.btnStartPrayerText) this.dom.btnStartPrayerText.textContent = isEn ? "Start Chaplet of Divine Mercy" : "자비의 기도 시작하기";
+      if (this.dom.btnStartPrayerIcon) this.dom.btnStartPrayerIcon.textContent = "🕊️";
+      if (this.dom.btnStartPrayerText) this.dom.btnStartPrayerText.textContent = isEn ? "Divine Mercy" : "자비의 기도";
 
       if (this.dom.introDmCardTitle) this.dom.introDmCardTitle.textContent = isEn ? "Chaplet of the Divine Mercy" : "하느님 자비의 5단 기도";
       if (this.dom.introDmCardBadge) this.dom.introDmCardBadge.textContent = isEn ? "3:00 PM Hour of Mercy" : "오후 3시 권장";
@@ -4236,7 +4243,8 @@ class RosaryApp {
     } else {
       if (this.dom.introHeroTitle) this.dom.introHeroTitle.textContent = isEn ? "The Holy Rosary" : "거룩한 묵주기도";
       if (this.dom.introHeroQuote) this.dom.introHeroQuote.textContent = isEn ? '"A holy crown of roses offered with Our Lady"' : '"성모님과 함께 바치는 거룩한 장미 화관"';
-      if (this.dom.btnStartPrayerText) this.dom.btnStartPrayerText.textContent = isEn ? "Start Holy Rosary" : "묵주기도 시작하기";
+      if (this.dom.btnStartPrayerIcon) this.dom.btnStartPrayerIcon.textContent = "🌹";
+      if (this.dom.btnStartPrayerText) this.dom.btnStartPrayerText.textContent = isEn ? "Holy Rosary" : "묵주기도";
     }
 
     if (this.dom.introLangLabel) this.dom.introLangLabel.textContent = isEn ? "Language" : "기도 언어 (Language)";
@@ -6024,12 +6032,8 @@ showCrucifixKissOverlay(onComplete) {
     if (this.dom.btnIntroOpenTracker) {
       this.dom.btnIntroOpenTracker.textContent = isEn ? "Record ❯" : "기록장 ❯";
     }
-        // 기도 선택 (Devotion) 탭 텍스트 다국어 반영
+        // 기도 선택 (Devotion) 탭 및 하단 CTA 버튼 텍스트 다국어 반영
     this.updateIntroTexts();
-
-    if (this.dom.btnStartPrayerText) {
-      this.dom.btnStartPrayerText.textContent = isEn ? "Begin Holy Rosary" : "묵주기도 시작하기";
-    }
     if (this.dom.btnBackToIntro) {
       this.dom.btnBackToIntro.title = isEn ? "Home / Intro" : "처음 화면으로";
     }
@@ -10897,13 +10901,16 @@ function toggleGlobalLanguage() {
     if (btn) btn.textContent = (next === 'en') ? '🌐 한' : '🌐 EN';
     
     var title = document.getElementById('introHeroTitle');
+    var startBtnIcon = document.getElementById('btnStartPrayerIcon');
     var startBtnTxt = document.getElementById('btnStartPrayerText');
+    var isDmNow = window.rosaryApp && window.rosaryApp.currentPrayerType === 'divine_mercy';
+    if (startBtnIcon) startBtnIcon.textContent = isDmNow ? '🕊️' : '🌹';
     if (next === 'en') {
-      if (title) title.textContent = 'The Holy Rosary';
-      if (startBtnTxt) startBtnTxt.textContent = 'Start Holy Rosary';
+      if (title) title.textContent = isDmNow ? 'The Divine Mercy Chaplet' : 'The Holy Rosary';
+      if (startBtnTxt) startBtnTxt.textContent = isDmNow ? 'Divine Mercy' : 'Holy Rosary';
     } else {
-      if (title) title.textContent = '거룩한 묵주기도';
-      if (startBtnTxt) startBtnTxt.textContent = '묵주기도 시작하기';
+      if (title) title.textContent = isDmNow ? '하느님 자비를 구하는 기도' : '거룩한 묵주기도';
+      if (startBtnTxt) startBtnTxt.textContent = isDmNow ? '자비의 기도' : '묵주기도';
     }
   } catch(e) {
     console.error('toggleGlobalLanguage error:', e);
