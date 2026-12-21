@@ -4516,6 +4516,35 @@ class RosaryApp {
     }
   }
 
+  // 저장된 진행 단계의 섹션/묵주알 라벨을 현재 선택된 언어(this.settings.lang)로 반환
+  getLocalizedSavedStepLabel(saved) {
+    if (!saved) return "";
+    const fallback = `${saved.section || ""} · ${saved.beadLabel || ""}`.replace(/^\s*·\s*|\s*·\s*$/g, "");
+    try {
+      const lang = this.settings.lang === "en" ? "en" : "ko";
+      let steps = null;
+      if (saved.prayerType === "divine_mercy") {
+        steps = buildDivineMercySteps(lang);
+      } else {
+        const mode = saved.prayerMode || "physical";
+        const mKey = saved.mysteryKey || this.todayMysteryKey || "joyful";
+        const incFatima = typeof saved.includeFatima === "boolean" ? saved.includeFatima : (this.settings.includeFatima !== false);
+        steps = buildRosarySteps(mKey, incFatima, lang, mode);
+      }
+      if (Array.isArray(steps) && steps.length > 0) {
+        const idx = parseInt(saved.stepIndex, 10);
+        if (!isNaN(idx)) {
+          const safeIdx = Math.min(Math.max(0, idx), steps.length - 1);
+          const stepObj = steps[safeIdx];
+          if (stepObj) {
+            return `${stepObj.section || ""} · ${stepObj.beadLabel || ""}`.replace(/^\s*·\s*|\s*·\s*$/g, "");
+          }
+        }
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
   // 저장된 진행 상황이 현재 유효한지(아직 미완료된 기도가 남아있는지) 안전 판별
   isSavedProgressActive(saved, expectedPrayerType = null) {
     if (!saved || typeof saved.stepIndex !== "number" || saved.stepIndex < 0) return false;
@@ -5048,7 +5077,7 @@ class RosaryApp {
         const mInfo = (saved && saved.mysteryKey && mysteries[saved.mysteryKey]) || mysteries.joyful || { name: "환희의 신비" };
         mysteryLabel = mInfo.name || "환희의 신비";
       }
-      const stepLabel = saved ? `${saved.section || ""} · ${saved.beadLabel || ""}`.replace(/^\s*·\s*|\s*·\s*$/g, "") : "";
+      const stepLabel = this.getLocalizedSavedStepLabel(saved);
       const summaryEl = this.dom.driveConfirmSavedSummary || document.getElementById("driveConfirmSavedSummary");
       if (summaryEl) {
         summaryEl.textContent = stepLabel ? `${mysteryLabel} (${stepLabel})` : mysteryLabel;
@@ -5138,7 +5167,7 @@ class RosaryApp {
 
       const rStep = this.dom.resumeConfirmStep || document.getElementById("resumeConfirmStep");
       if (rStep && saved) {
-        rStep.textContent = `${saved.section || ""} · ${saved.beadLabel || ""}`;
+        rStep.textContent = this.getLocalizedSavedStepLabel(saved);
       }
 
       // 묵주 모드 선택 토글 UI 동기화 (자비의 기도는 모드 구분 없으므로 숨김, 묵주기도만 노출)
@@ -5418,10 +5447,8 @@ showCrucifixKissOverlay(onComplete) {
         this.settings.includeFatima = saved.includeFatima;
         this.syncFatimaUI();
       }
-      if (saved.lang) {
-        this.settings.lang = saved.lang;
-        this.syncLanguageUI();
-      }
+      // 이어하기 시 과거 저장된 언어(saved.lang)로 되돌리지 않고 현재 사용자가 선택한 언어(this.settings.lang)를 유지
+      this.syncLanguageUI();
       if (saved.prayerType === "divine_mercy") {
         this.currentPrayerType = "divine_mercy";
         this.syncPrayerTypeUI();
@@ -6523,17 +6550,15 @@ showCrucifixKissOverlay(onComplete) {
       }
     }
     if (this.dom.resumeDetailStep) {
-      this.dom.resumeDetailStep.textContent = `${saved.section} · ${saved.beadLabel}`;
+      this.dom.resumeDetailStep.textContent = this.getLocalizedSavedStepLabel(saved);
     }
 
     if (typeof saved.includeFatima === "boolean") {
       this.settings.includeFatima = saved.includeFatima;
       this.syncFatimaUI();
     }
-    if (saved.lang) {
-      this.settings.lang = saved.lang;
-      this.syncLanguageUI();
-    }
+    // 이어하기 시 과거 저장된 언어(saved.lang)로 되돌리지 않고 현재 사용자가 선택한 언어(this.settings.lang)를 유지
+    this.syncLanguageUI();
 
     if (isDm) {
       this.setPrayerType("divine_mercy", false);
