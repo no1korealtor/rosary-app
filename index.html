@@ -1622,6 +1622,7 @@
             <div style="display: flex; gap: 8px; width: 100%;">
               <button type="button" id="btnLangKo" class="action-pill-btn active" style="flex: 1; height: 36px; font-size: 0.8rem;">한국어</button>
               <button type="button" id="btnLangEn" class="action-pill-btn" style="flex: 1; height: 36px; font-size: 0.8rem;">English</button>
+              <button type="button" id="btnLangLa" class="action-pill-btn" style="flex: 1; height: 36px; font-size: 0.8rem;">Latina</button>
             </div>
           </div>
 
@@ -2470,6 +2471,70 @@ const PRAYERS = {
         text: "Eternal God, in whom mercy is endless and the treasury of compassion inexhaustible,\nlook kindly upon us and increase Your mercy in us,\nthat in difficult moments we might not despair nor become despondent,\nbut with great confidence submit ourselves to Your holy will, which is Love and Mercy itself. Amen.\n\n(Repeat 3 times)\nJesus, I trust in You!\n\n† In the name of the Father, and of the Son, and of the Holy Spirit. Amen."
       }
     }
+  },
+  la: {
+    sign_of_cross: {
+      name: "Signum Crucis (성호경)",
+      text: "† In nomine Patris, et Filii, et Spiritus Sancti.\nAmen."
+    },
+    apostles_creed: {
+      name: "Symbolum Apostolorum (사도신경)",
+      text: "Credo in Deum Patrem omnipotentem,\nCreatorem caeli et terrae,\n\net in Iesum Christum, Filium Eius unicum, Dominum nostrum,\n(고개를 깊이 숙이며)\nqui conceptus est de Spiritu Sancto,\nnatus ex Maria Virgine,\n(고개를 들며)\npassus sub Pontio Pilato,\ncrucifixus, mortuus, et sepultus,\ndescendit ad inferos,\ntertia die resurrexit a mortuis,\nascendit ad caelos,\nsedet ad dexteram Dei Patris omnipotentis,\ninde venturus est iudicare vivos et mortuos.\n\nCredo in Spiritum Sanctum,\nsanctam Ecclesiam catholicam,\nsanctorum communionem,\nremissionem peccatorum,\ncarnis resurrectionem,\nvitam aeternam. Amen."
+    },
+    our_father: {
+      name: "Pater Noster (주님의 기도)",
+      text: "Pater noster, qui es in caelis,\nsanctificetur nomen tuum.\nAdveniat regnum tuum.\nFiat voluntas tua, sicut in caelo et in terra.\n\nPanem nostrum quotidianum da nobis hodie,\net dimitte nobis debita nostra,\nsicut et nos dimittimus debitoribus nostris.\nEt ne nos inducas in tentationem,\nsed libera nos a malo. Amen."
+    },
+    hail_mary: {
+      name: "Ave Maria (성모송)",
+      text: "Ave Maria, gratia plena,\nDominus tecum.\nBenedicta tu in mulieribus,\net benedictus fructus ventris tui, Iesus.\n\nSancta Maria, Mater Dei,\nora pro nobis peccatoribus,\nnunc et in hora mortis nostrae. Amen."
+    },
+    glory_be: {
+      name: "Gloria Patri (영광송)",
+      text: "(고개를 숙이며)\nGloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen."
+    },
+    fatima_prayer: {
+      name: "Oratio Fatimae (구원의 기도)",
+      text: "O mi Iesu, dimitte nobis debita nostra,\nlibera nos ab igne inferni,\nconduc in caelum omnes animas,\npraesertim illas quae maxime indigent misericordia tua. Amen."
+    },
+    hail_holy_queen: {
+      name: "Salve Regina (성모 찬송)",
+      text: "Salve, Regina, Mater misericordiae,\nvita, dulcedo, et spes nostra, salve.\nAd te clamamus exsules filii Hevae.\nAd te suspiramus, gementes et flentes\nin hac lacrimarum valle.\n\nEia, ergo, advocata nostra,\nillos tuos misericordes oculos ad nos converte.\nEt Iesum, benedictum fructum ventris tui,\nnobis post hoc exsilium ostende.\nO clemens, O pia, O dulcis Virgo Maria.\n\n℣. Ora pro nobis, sancta Dei Genetrix.\n℟. Ut digni efficiamur promissionibus Christi."
+    },
+    concluding_prayer: {
+      name: "Oremus (마침 기도)",
+      text: "† Oremus.\nDeus, cuius Unigenitus per vitam, mortem et resurrectionem suam\nnobis salutis aeternae praemia comparavit,\nconcede, quaesumus: ut haec mysteria sacratissimo beatae Mariae Virginis Rosario recolentes,\net imitemur quod continent, et quod promittunt assequamur.\nPer eundem Christum Dominum nostrum. Amen.\n\n† In nomine Patris, et Filii, et Spiritus Sancti. Amen."
+    },
+    divine_mercy: {
+      opening: {
+        name: "Oratio Initialis (시작 기도)",
+        text: "Exspirasti, Iesu, sed fons vitae emanavit animabus, et oceanus misericordiae apertus est universo mundo.\n\nO fons vitae, imperscrutabilis Divina Misericordia, amplectere totum mundum et effunde Teipsum super nos.\n\n(3번 반복)\nO Sanguis et Aqua, qui ex Corde Iesu ut fons misericordiae pro nobis emanastis, in Te confido!"
+      },
+      trust_act: {
+        name: "Actus Fiduciae (예수 성심의 피와 물 의탁)",
+        text: "O Sanguis et Aqua, qui ex Corde Iesu\nut fons misericordiae pro nobis emanastis,\nin Te confido!"
+      },
+      eternal_father: {
+        name: "Pater Aeterne (영원하신 아버지)",
+        text: "Pater Aeterne,\noffero Tibi Corpus et Sanguinem, Animam et Divinitatem\ndilectissimi Filii Tui, Domini nostri, Iesu Christi,\nin propitiatione pro peccatis nostris et totius mundi. Amen."
+      },
+      sorrowful_passion: {
+        name: "Propter Dolorosam Eius Passionem (예수님의 수난을 보시고)",
+        text: "Propter dolorosam Eius Passionem,\nmiserere nobis et totius mundi."
+      },
+      decade_close: {
+        name: "Iesu, in Te confido! (단 맺음 및 의탁)",
+        text: "Iesu, in Te confido!"
+      },
+      holy_god: {
+        name: "Sanctus Deus (거룩하신 하느님 · 3번 반복)",
+        text: "(3번 반복)\nSanctus Deus, Sanctus Fortis, Sanctus Immortalis,\nmiserere nobis et totius mundi."
+      },
+      closing: {
+        name: "Oratio Finalis (마침 기도 및 성호경)",
+        text: "Deus Aeterne, in quo misericordia est infinita et thesaurus miserationis inexhaustus,\nrespice propitius super nos et auge in nobis misericordiam Tuam,\nut in momentis difficilibus non desperemus neque deficiamus,\nsed cum magna fiducia subdamus nos sanctae voluntati Tuae,\nquae est Amor et Misericordia ipsa. Amen.\n\n(3번 반복)\nIesu, in Te confido!\n\n† In nomine Patris, et Filii, et Spiritus Sancti. Amen."
+      }
+    }
   }
 };
 
@@ -2984,18 +3049,19 @@ function getTodayMysteryKey(date = new Date()) {
 }
 
 /**
- * 신비 키를 받아 5단 묵주기도 전체 스텝 시퀀스를 생성 (한국어 / English 지원)
+ * 신비 키를 받아 5단 묵주기도 전체 스텝 시퀀스를 생성 (한국어 / English / Latina 지원)
  * @param {string} mysteryKey - 'joyful' | 'luminous' | 'sorrowful' | 'glorious'
  * @param {boolean} includeFatima - 구원의 기도(구원송) 포함 여부
- * @param {string} lang - 'ko' | 'en'
+ * @param {string} lang - 'ko' | 'en' | 'la'
  * @param {string} prayerMode - 'physical' (실물 묵주 모드 - 분심 없는 절차 안내) | 'digital' (화면 묵주알 카운트)
  */
 function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerMode = "physical") {
-  const currentLang = (lang === "en") ? "en" : "ko";
-  const prayers = PRAYERS[currentLang];
-  const mysteries = MYSTERIES[currentLang];
+  const currentLang = (lang === "en" || lang === "la") ? lang : "ko";
+  const prayers = PRAYERS[currentLang] || PRAYERS.ko;
+  const mysteries = MYSTERIES[currentLang === "en" ? "en" : "ko"];
   const mystery = mysteries[mysteryKey] || mysteries.joyful;
   const isEn = currentLang === "en";
+  const isLa = currentLang === "la";
   const isPhysical = prayerMode === "physical";
   const steps = [];
 
@@ -3035,7 +3101,7 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
       sectionCode: "intro",
       beadType: "small",
       beadLabel: isEn ? "3 Small Beads" : "시작 작은 알 3개",
-      title: isEn ? "Hail Mary (3 Times)" : "성모송 3번 바치기",
+      title: isEn ? "Hail Mary (3 Times)" : (isLa ? "Ave Maria (성모송 3번)" : "성모송 3번 바치기"),
       badge: isEn ? "Faith · Hope · Charity" : "향주삼덕 (믿음 · 희망 · 사랑)",
       guide: isEn 
         ? "Holding your physical rosary, move through 3 small beads praying for Faith, Hope, and Charity." 
@@ -3045,9 +3111,9 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
   } else {
     // [터치 카운트 모드]: 기존대로 성모송 3알 각각 개별 진행
     const introIntentionsKo = [
-      { title: "성모송 (첫 번째)", intent: "믿음을 더하기 위하여" },
-      { title: "성모송 (두 번째)", intent: "희망을 굳세게 하기 위하여" },
-      { title: "성모송 (세 번째)", intent: "사랑을 북돋우기 위하여" }
+      { title: isLa ? "Ave Maria (1/3)" : "성모송 (첫 번째)", intent: "믿음을 더하기 위하여" },
+      { title: isLa ? "Ave Maria (2/3)" : "성모송 (두 번째)", intent: "희망을 굳세게 하기 위하여" },
+      { title: isLa ? "Ave Maria (3/3)" : "성모송 (세 번째)", intent: "사랑을 북돋우기 위하여" }
     ];
     const introIntentionsEn = [
       { title: "Hail Mary (1st)", intent: "For an increase in Faith" },
@@ -3079,7 +3145,9 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
 
   const introTitle = isEn 
     ? (includeFatima ? "Glory Be & Fatima Prayer" : "Glory Be")
-    : (includeFatima ? "영광송 · 구원의 기도" : "영광송");
+    : (isLa
+      ? (includeFatima ? "Gloria Patri · Oratio Fatimae" : "Gloria Patri (영광송)")
+      : (includeFatima ? "영광송 · 구원의 기도" : "영광송"));
 
   steps.push({
     index: steps.length,
@@ -3128,7 +3196,7 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
         decadeNum: dIdx + 1,
         beadType: "small",
         beadLabel: isEn ? `Decade ${dIdx + 1} (10 Hail Marys)` : `${dIdx + 1}단 성모송 10번`,
-        title: isEn ? `Hail Mary (10 Times)` : `${decade.title} 성모송 10번`,
+        title: isEn ? `Hail Mary (10 Times)` : (isLa ? `${decade.title} · Ave Maria (10번)` : `${decade.title} 성모송 10번`),
         badge: isEn ? `10 Beads Guide` : `작은 알 10개 굴리기`,
         guide: isEn 
           ? `Keeping ${decade.title} in your heart, gently count your 10 physical beads while praying the Hail Mary.` 
@@ -3146,7 +3214,7 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
           beadType: "small",
           beadNumber: b,
           beadLabel: isEn ? `Decade ${dIdx + 1} Hail Mary ${b}/10` : `${dIdx + 1}단 성모송 ${b}/10`,
-          title: isEn ? `Hail Mary (${b}/10)` : `성모송 (${b}/10)`,
+          title: isEn ? `Hail Mary (${b}/10)` : (isLa ? `Ave Maria (${b}/10)` : `성모송 (${b}/10)`),
           badge: isEn ? `Decade ${dIdx + 1} · Bead ${b}` : `${dIdx + 1}단 ${b}번째 알`,
           guide: isEn ? `Keeping ${decade.title} in your heart, recite with devotion.` : `${decade.title}을 마음에 품고 정성껏 바칩니다.`,
           prayers: [prayers.hail_mary]
@@ -3161,7 +3229,9 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
 
     const decadeTitle = isEn
       ? (includeFatima ? `Decade ${dIdx + 1}: Glory Be & Fatima Prayer` : `Decade ${dIdx + 1}: Glory Be`)
-      : (includeFatima ? `${dIdx + 1}단 영광송 · 구원의 기도` : `${dIdx + 1}단 영광송`);
+      : (isLa
+        ? (includeFatima ? `${dIdx + 1}단 Gloria Patri · Oratio Fatimae` : `${dIdx + 1}단 Gloria Patri`)
+        : (includeFatima ? `${dIdx + 1}단 영광송 · 구원의 기도` : `${dIdx + 1}단 영광송`));
 
     steps.push({
       index: steps.length,
@@ -3209,15 +3279,16 @@ function buildRosarySteps(mysteryKey, includeFatima = true, lang = "ko", prayerM
 }
 
 /**
- * 하느님 자비를 구하는 5단 기도 전체 스텝 시퀀스를 생성 (한국어 / English 지원)
+ * 하느님 자비를 구하는 5단 기도 전체 스텝 시퀀스를 생성 (한국어 / English / Latina 지원)
  * 동일한 59개 묵주알(5단 묵주) 구조를 완벽하게 공유
- * @param {string} lang - 'ko' | 'en'
+ * @param {string} lang - 'ko' | 'en' | 'la'
  */
 function buildDivineMercySteps(lang = "ko") {
-  const currentLang = (lang === "en") ? "en" : "ko";
-  const prayers = PRAYERS[currentLang];
+  const currentLang = (lang === "en" || lang === "la") ? lang : "ko";
+  const prayers = PRAYERS[currentLang] || PRAYERS.ko;
   const dm = prayers.divine_mercy;
   const isEn = currentLang === "en";
+  const isLa = currentLang === "la";
   const steps = [];
 
   // 1. 시작 - 십자가 (자비의 기도 시작 기도) - 성호경은 앞선 십자가 친구에서 바치고 진입
@@ -3325,7 +3396,7 @@ function buildDivineMercySteps(lang = "ko") {
         beadType: "small",
         beadNumber: b,
         beadLabel: isEn ? `Decade ${d} Mercy ${b}/10` : `${d}단 자비의 간구 ${b}/10`,
-        title: isEn ? `For the Sake of His Sorrowful Passion (${b}/10)` : `예수님의 수난을 보시고 (${b}/10)`,
+        title: isEn ? `For the Sake of His Sorrowful Passion (${b}/10)` : (isLa ? `Propter dolorosam Eius Passionem (${b}/10)` : `예수님의 수난을 보시고 (${b}/10)`),
         meditation: isEn
           ? "For the sake of His sorrowful Passion, have mercy on us and on the whole world."
           : "예수님의 수난을 보시고, 저희와 온 세상에 자비를 베푸소서.",
@@ -3345,7 +3416,7 @@ function buildDivineMercySteps(lang = "ko") {
       decadeNum: d,
       beadType: "connector",
       beadLabel: isEn ? `Decade ${d} Concluded` : `${d}단 맺음`,
-      title: isEn ? `Decade ${d}: Jesus, I Trust in You!` : `제${d}단: 예수님, 저는 당신께 의탁합니다!`,
+      title: isEn ? `Decade ${d}: Jesus, I Trust in You!` : (isLa ? `제${d}단: Iesu, in Te confido!` : `제${d}단: 예수님, 저는 당신께 의탁합니다!`),
       badge: isEn ? `Decade ${d} Close` : `${d}단 마무리`,
       guide: isEn ? "Conclude the decade renewing your trust in Jesus." : "단을 마치며 예수님께 온전한 신뢰를 고백합니다.",
       prayers: [dm.decade_close]
@@ -3936,6 +4007,7 @@ class RosaryApp {
       btnStyleClassic: document.getElementById("btnStyleClassic"),
       btnLangKo: document.getElementById("btnLangKo"),
       btnLangEn: document.getElementById("btnLangEn"),
+      btnLangLa: document.getElementById("btnLangLa"),
       prayerContentSection: document.getElementById("prayerContentSection"),
       prayerBodyScroll: document.getElementById("prayerBodyScroll"),
       prevBtn: document.getElementById("prevBtn"),
@@ -4359,7 +4431,7 @@ class RosaryApp {
       includeFatima: true, // 구원송 기본 포함
       prayerMode: "physical", // 'physical' (실물 묵주 모드 - 기본 추천) | 'digital' (터치 카운트 모드)
       beadStyle: "wood",   // 'wood' (따뜻한 원목 & 목각 장미 기본) | 'rose' (황금·백장미) | 'classic' (원형)
-      lang: "ko",          // 'ko' (한국어) | 'en' (English)
+      lang: "ko",          // 'ko' (한국어) | 'en' (English) | 'la' (Latina)
       roseBloomEffect: true, // 성모송 장미 꽃피움 & 천상 봉헌 승화 연출
       soundPrefSet: false    // 사용자가 소리 설정을 직접 변경했는지 여부
     };
@@ -4521,7 +4593,7 @@ class RosaryApp {
     if (!saved) return "";
     const fallback = `${saved.section || ""} · ${saved.beadLabel || ""}`.replace(/^\s*·\s*|\s*·\s*$/g, "");
     try {
-      const lang = this.settings.lang === "en" ? "en" : "ko";
+      const lang = (this.settings.lang === "en" || this.settings.lang === "la") ? this.settings.lang : "ko";
       let steps = null;
       if (saved.prayerType === "divine_mercy") {
         steps = buildDivineMercySteps(lang);
@@ -5281,6 +5353,7 @@ showCrucifixKissOverlay(onComplete) {
 
     // 언어 설정 반영
     const isEn = this.settings.lang === "en";
+    const isLa = this.settings.lang === "la";
     const titleEl = overlay.querySelector(".crucifix-kiss-title");
     const descEl = overlay.querySelector(".crucifix-kiss-desc");
     const touchTextEl = overlay.querySelector(".crucifix-touch-text");
@@ -5289,7 +5362,7 @@ showCrucifixKissOverlay(onComplete) {
     const rubricEl = overlay.querySelector(".crucifix-kiss-rubric");
     const prayerTextEl = overlay.querySelector(".crucifix-kiss-prayer");
     if (titleEl) {
-      titleEl.textContent = isEn ? "Sign of the Cross" : "성호경";
+      titleEl.textContent = isEn ? "Sign of the Cross" : (isLa ? "Signum Crucis (성호경)" : "성호경");
     }
     if (rubricEl) {
       rubricEl.textContent = isEn ? "(Making the Sign of the Cross)" : "(십자 성호를 그으며)";
@@ -5298,7 +5371,9 @@ showCrucifixKissOverlay(onComplete) {
       prayerTextEl.style.display = "block";
       prayerTextEl.textContent = isEn 
         ? "† In the name of the Father, and of the Son, and of the Holy Spirit. Amen."
-        : "† 성부와 성자와 성령의 이름으로. 아멘.";
+        : (isLa
+          ? "† In nomine Patris, et Filii, et Spiritus Sancti. Amen."
+          : "† 성부와 성자와 성령의 이름으로. 아멘.");
     }
     if (descEl) {
       descEl.textContent = isEn 
@@ -5935,10 +6010,10 @@ showCrucifixKissOverlay(onComplete) {
   }
 
   // ==========================================
-  // 언어(한국어 / English) 설정 변경 및 동기화
+  // 언어(한국어 / English / Latina) 설정 변경 및 동기화
   // ==========================================
   setLanguage(lang) {
-    this.settings.lang = (lang === "en") ? "en" : "ko";
+    this.settings.lang = (lang === "en" || lang === "la") ? lang : "ko";
     this.saveSettings();
     this.syncLanguageUI();
 
@@ -5969,12 +6044,13 @@ showCrucifixKissOverlay(onComplete) {
 
   syncLanguageUI() {
     const isEn = this.settings.lang === "en";
+    const isLa = this.settings.lang === "la";
     
     // 인트로 헤더 언어 토글 버튼 동기화
     var headerLangBtn = document.getElementById("btnHeaderLangToggle");
     if (headerLangBtn) {
-      headerLangBtn.textContent = isEn ? "🌐 한" : "🌐 EN";
-      headerLangBtn.title = isEn ? "한국어로 변경" : "Switch to English";
+      headerLangBtn.textContent = isEn ? "🌐 LA" : (isLa ? "🌐 한" : "🌐 EN");
+      headerLangBtn.title = isEn ? "Latina로 변경" : (isLa ? "한국어로 변경" : "Switch to English");
     }
 
     // 인트로 언어 버튼
@@ -5988,14 +6064,12 @@ showCrucifixKissOverlay(onComplete) {
       }
     }
 
-    // 설정 모달 언어 버튼
+    // 설정 모달 언어 버튼 (한국어 / English / Latina)
     if (this.dom.btnLangKo && this.dom.btnLangEn) {
-      if (isEn) {
-        this.dom.btnLangKo.classList.remove("active");
-        this.dom.btnLangEn.classList.add("active");
-      } else {
-        this.dom.btnLangKo.classList.add("active");
-        this.dom.btnLangEn.classList.remove("active");
+      this.dom.btnLangKo.classList.toggle("active", !isEn && !isLa);
+      this.dom.btnLangEn.classList.toggle("active", isEn);
+      if (this.dom.btnLangLa) {
+        this.dom.btnLangLa.classList.toggle("active", isLa);
       }
     }
 
@@ -7833,10 +7907,11 @@ showCrucifixKissOverlay(onComplete) {
       });
     }
 
-    // 3) 상단 언어 토글 버튼 (원터치 한국어/영어 전환)
+    // 3) 상단 언어 토글 버튼 (원터치 한국어/English/Latina 순환 전환)
     if (this.dom.langToggleBtn) {
       this.dom.langToggleBtn.addEventListener("click", () => {
-        const nextLang = this.settings.lang === "en" ? "ko" : "en";
+        const cur = this.settings.lang;
+        const nextLang = cur === "ko" ? "en" : (cur === "en" ? "la" : "ko");
         this.setLanguage(nextLang);
       });
     }
@@ -8187,6 +8262,11 @@ showCrucifixKissOverlay(onComplete) {
     if (this.dom.btnLangEn) {
       this.dom.btnLangEn.addEventListener("click", () => {
         this.setLanguage("en");
+      });
+    }
+    if (this.dom.btnLangLa) {
+      this.dom.btnLangLa.addEventListener("click", () => {
+        this.setLanguage("la");
       });
     }
 
@@ -8950,6 +9030,7 @@ showCrucifixKissOverlay(onComplete) {
   getDriveSpeechScript(step, force = false) {
     if (!step) return "";
     const isEn = this.settings.lang === "en";
+    const isLa = this.settings.lang === "la";
     const isDm = this.currentPrayerType === "divine_mercy";
 
     const readFullPrayers = () => {
@@ -8962,6 +9043,7 @@ showCrucifixKissOverlay(onComplete) {
 
     // 사용자가 강제 다시듣기(force=true)를 눌렀을 때는 현재 스텝의 기도문을 무조건 1회 읽어줌
     if (force) {
+      if (isLa) return readFullPrayers().trim();
       const prefix = step.meditation ? `${step.title}. ${step.meditation}. ` : (step.title ? `${step.title}. ` : "");
       return `${prefix}${readFullPrayers()}`.trim();
     }
@@ -8977,17 +9059,17 @@ showCrucifixKissOverlay(onComplete) {
     // 1. 도입 기도 (사도신경, 주님의 기도, 시작 성모송 1번, 시작 영광송·구원송)
     if (step.sectionCode === "intro") {
       if (step.beadType === "cross") {
-        return `${isEn ? "The Apostles' Creed." : "사도신경."} ${readFullPrayers()}`;
+        return `${isEn ? "The Apostles' Creed." : (isLa ? "Symbolum Apostolorum." : "사도신경.")} ${readFullPrayers()}`;
       }
       if (step.beadType === "large") {
-        return `${isEn ? "Our Father." : "주님의 기도."} ${readFullPrayers()}`;
+        return `${isEn ? "Our Father." : (isLa ? "Pater Noster." : "주님의 기도.")} ${readFullPrayers()}`;
       }
       if (step.beadType === "small") {
         if (step.introIndex && step.introIndex > 1) return ""; // 2·3번째 중복 방지
-        return `${isEn ? "Hail Mary." : "시작 성모송."} ${readFullPrayers()}`;
+        return `${isEn ? "Hail Mary." : (isLa ? "Ave Maria." : "시작 성모송.")} ${readFullPrayers()}`;
       }
       if (step.beadType === "connector") {
-        return `${isEn ? "Glory Be." : "영광송."} ${readFullPrayers()}`;
+        return `${isEn ? "Glory Be." : (isLa ? "Gloria Patri." : "영광송.")} ${readFullPrayers()}`;
       }
     }
 
@@ -8995,6 +9077,7 @@ showCrucifixKissOverlay(onComplete) {
     if (step.decadeNum) {
       if (step.beadType === "large") {
         // 신비 선포는 매 단 필수 낭독, 주님의 기도는 도입에서 이미 읽었으므로 제목만 안내
+        if (isLa) return `Pater Noster. ${readFullPrayers()}`;
         const med = step.meditation || "";
         return isEn
           ? `${step.title}. ${med}. Our Father.`
@@ -9005,21 +9088,22 @@ showCrucifixKissOverlay(onComplete) {
         if (step.beadNumber === 1) {
           return isEn
             ? `First Hail Mary. ${readFullPrayers()}`
-            : `첫 번째 성모송. ${readFullPrayers()}`;
+            : (isLa ? `Ave Maria. ${readFullPrayers()}` : `첫 번째 성모송. ${readFullPrayers()}`);
         }
         return "";
       }
       if (step.beadType === "connector") {
         // 단 마무리: 영광송·구원송 전문은 도입에서 읽었으므로 1.5초 짧은 안내만
         if (this.settings.includeFatima) {
-          return isEn ? "Glory Be and Fatima Prayer." : "영광송과 구원의 기도.";
+          return isEn ? "Glory Be and Fatima Prayer." : (isLa ? "Gloria Patri et Oratio Fatimae." : "영광송과 구원의 기도.");
         }
-        return isEn ? "Glory Be." : "영광송.";
+        return isEn ? "Glory Be." : (isLa ? "Gloria Patri." : "영광송.");
       }
     }
 
     // 3. 마침 기도 (성모 찬송, 마침 기도 — 어려운 1회성 기도이므로 전문 낭독)
     if (step.sectionCode === "outro") {
+      if (isLa) return readFullPrayers();
       const label = step.title ? `${step.title}. ` : "";
       return `${label}${readFullPrayers()}`;
     }
@@ -9102,6 +9186,9 @@ showCrucifixKissOverlay(onComplete) {
     };
 
     const estMs = Math.max(4500, Math.min(45000, script.length * 145 + 3500));
+    const isLa = this.settings.lang === "la";
+    const ttsLocale = isEn ? "en-US" : (isLa ? "it-IT" : "ko-KR");
+    const ttsPrefix = isEn ? "en" : (isLa ? "it" : "ko");
 
     // 1순위: 안드로이드 앱 네이티브 TTS 브릿지 (Google Play / ONE store 공통)
     if (hasNativeTts) {
@@ -9112,7 +9199,7 @@ showCrucifixKissOverlay(onComplete) {
           }
         };
         this.driveSpeakWatchdog = setTimeout(finishSpeaking, estMs);
-        window.AndroidTts.speak(script, isEn ? "en-US" : "ko-KR", sessionId);
+        window.AndroidTts.speak(script, ttsLocale, sessionId);
         return;
       } catch (e) {}
     }
@@ -9120,12 +9207,12 @@ showCrucifixKissOverlay(onComplete) {
     // 2순위: 일반 웹 브라우저 Web Speech Synthesis
     try {
       const utter = new SpeechSynthesisUtterance(script);
-      utter.lang = isEn ? "en-US" : "ko-KR";
-      utter.rate = isEn ? 0.92 : 0.94;
+      utter.lang = ttsLocale;
+      utter.rate = isLa ? 0.88 : (isEn ? 0.92 : 0.94);
       utter.pitch = 1.0;
 
       const voices = window.speechSynthesis.getVoices() || [];
-      const langPrefix = isEn ? "en" : "ko";
+      const langPrefix = ttsPrefix;
       const preferredVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix) && /google|yuna|sora|natural|neural/i.test(v.name))
         || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
       if (preferredVoice) {
@@ -10914,7 +11001,7 @@ window.addEventListener('DOMContentLoaded', () => {
 function toggleGlobalLanguage() {
   try {
     var cur = (window.rosaryApp && window.rosaryApp.settings) ? (window.rosaryApp.settings.lang || 'ko') : (localStorage.getItem('rosary_prayer_lang') || 'ko');
-    var next = (cur === 'en') ? 'ko' : 'en';
+    var next = (cur === 'ko') ? 'en' : ((cur === 'en') ? 'la' : 'ko');
     
     if (window.rosaryApp && typeof window.rosaryApp.setLanguage === 'function') {
       window.rosaryApp.setLanguage(next);
@@ -10923,7 +11010,7 @@ function toggleGlobalLanguage() {
     }
     
     var btn = document.getElementById('btnHeaderLangToggle');
-    if (btn) btn.textContent = (next === 'en') ? '🌐 한' : '🌐 EN';
+    if (btn) btn.textContent = (next === 'en') ? '🌐 LA' : ((next === 'la') ? '🌐 한' : '🌐 EN');
     
     var title = document.getElementById('introHeroTitle');
     var startBtnIcon = document.getElementById('btnStartPrayerIcon');
