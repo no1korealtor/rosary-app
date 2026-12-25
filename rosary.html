@@ -1653,6 +1653,15 @@
             <button type="button" id="btnSettingsOpenHistory" class="action-pill-btn" style="height: 32px; font-size: 0.78rem; padding: 0 12px;">보기</button>
           </div>
 
+          <!-- 업데이트 소식 (새 기능 안내) -->
+          <div class="setting-row">
+            <div>
+              <div id="settingUpdateNoticeLabel" class="setting-label">🔔 업데이트 소식</div>
+              <small id="settingUpdateNoticeSub" style="color: var(--text-muted); font-size: 0.74rem;">라틴어(Latina) 기도문 추가 및 개선 안내</small>
+            </div>
+            <button type="button" id="btnSettingsOpenUpdateNotice" class="action-pill-btn" onclick="openUpdateNoticeModal(false);" style="height: 32px; font-size: 0.78rem; padding: 0 12px;">보기</button>
+          </div>
+
           <!-- 개발자 응원하기 -->
           <div class="setting-row">
             <div>
@@ -2183,6 +2192,55 @@
           </div>
           <div id="wydCopyFeedback" style="display: none; text-align: center; font-size: 0.76rem; color: #4ADE80; font-weight: 700; margin-top: 8px;">
             ✓ 2027 세계청년대회 기도문이 복사되었습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- [NEW] 앱 내 새 기능 / 업데이트 안내 모달 (최초 1회 노출 + 설정에서 다시 보기) -->
+    <div id="updateNoticeModal" class="modal-backdrop" style="display: none;">
+      <div class="bottom-sheet" style="max-width: 440px; max-height: 86vh; display: flex; flex-direction: column;">
+        <div class="sheet-handle"></div>
+        <div style="text-align: center; margin-bottom: 6px;">
+          <span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(243, 198, 105, 0.18); border: 1px solid rgba(243, 198, 105, 0.42); color: var(--gold-light); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.6px;">NEW UPDATE · 2026.12</span>
+        </div>
+        <div id="updateNoticeTitle" class="sheet-title" style="display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px;">
+          <span>✨</span> <span>라틴어(Latina) 기도문이 추가되었습니다</span>
+        </div>
+
+        <div style="overflow-y: auto; padding: 4px 4px 12px; -webkit-overflow-scrolling: touch;">
+          <!-- 핵심 안내 카드 1 -->
+          <div style="background: linear-gradient(135deg, rgba(243, 198, 105, 0.14) 0%, rgba(15, 23, 42, 0.7) 100%); border: 1px solid rgba(243, 198, 105, 0.35); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px;">
+            <div id="updateNoticeItem1Title" style="font-size: 0.92rem; font-weight: 800; color: var(--gold-light); margin-bottom: 6px;">
+              🌐 3개 언어 기도 지원 (한국어 · English · Latina)
+            </div>
+            <p id="updateNoticeItem1Desc" style="margin: 0; font-size: 0.84rem; color: #F1F5F9; line-height: 1.6; word-break: keep-all;">
+              성모 묵주기도와 하느님 자비의 기도를 이제 <strong>라틴어 원문</strong>(<em>Ave Maria, Pater Noster, Salve Regina</em> 등)으로 바칠 수 있습니다.<br>
+              상단 언어 버튼(<strong>🌐</strong>) 또는 설정 메뉴에서 언제든 전환해 보세요.
+            </p>
+          </div>
+
+          <!-- 핵심 안내 카드 2 -->
+          <div style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-md); padding: 13px 14px; margin-bottom: 12px;">
+            <div id="updateNoticeItem2Title" style="font-size: 0.88rem; font-weight: 700; color: #E2E8F0; margin-bottom: 4px;">
+              🙏 기도 이어하기 언어 유지 개선
+            </div>
+            <p id="updateNoticeItem2Desc" style="margin: 0; font-size: 0.81rem; color: var(--text-secondary); line-height: 1.55; word-break: keep-all;">
+              저장된 기도를 이어서 바칠 때도 현재 선택한 기도 언어가 그대로 유지되도록 개선했습니다.
+            </p>
+          </div>
+
+          <div id="updateNoticeFootnote" style="text-align: center; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 12px;">
+            이 안내는 한 번만 표시되며, 설정 → 업데이트 소식에서 다시 볼 수 있습니다.
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="btnUpdateNoticeDismiss" class="action-pill-btn" onclick="closeUpdateNoticeModal();" style="flex: 0.85; height: 42px; font-size: 0.86rem;">
+              확인
+            </button>
+            <button type="button" id="btnUpdateNoticeTryLatin" class="action-pill-btn gold" onclick="tryLatinFromUpdateNotice();" style="flex: 1.35; height: 42px; font-size: 0.88rem; font-weight: 800;">
+              🌐 Latina로 전환해보기
+            </button>
           </div>
         </div>
       </div>
@@ -4158,6 +4216,83 @@ class RosaryApp {
     this.updateDecadePillsState();
     this.updateButtonsState();
     this.switchView("intro");
+    this.checkUpdateNotice();
+  }
+
+  checkUpdateNotice() {
+    try {
+      const noticeKey = "rosary_update_notice_seen_v20261224_latin";
+      if (localStorage.getItem(noticeKey) === "1") return;
+      setTimeout(() => {
+        try {
+          if (localStorage.getItem(noticeKey) === "1") return;
+          if (this.currentView !== "intro") return;
+          if (document.querySelector(".modal-backdrop.show, .completion-modal.show")) return;
+          const kiss = document.getElementById("crucifixKissOverlay");
+          if (kiss && kiss.classList.contains("show")) return;
+          if (typeof openUpdateNoticeModal === "function") {
+            openUpdateNoticeModal(true);
+          }
+        } catch (e) {}
+      }, 900);
+    } catch (e) {}
+  }
+
+  syncUpdateNoticeUI() {
+    const isEn = this.settings.lang === "en";
+    const setLabel = document.getElementById("settingUpdateNoticeLabel");
+    const setSub = document.getElementById("settingUpdateNoticeSub");
+    const setBtn = document.getElementById("btnSettingsOpenUpdateNotice");
+    const title = document.getElementById("updateNoticeTitle");
+    const item1Title = document.getElementById("updateNoticeItem1Title");
+    const item1Desc = document.getElementById("updateNoticeItem1Desc");
+    const item2Title = document.getElementById("updateNoticeItem2Title");
+    const item2Desc = document.getElementById("updateNoticeItem2Desc");
+    const footnote = document.getElementById("updateNoticeFootnote");
+    const btnDismiss = document.getElementById("btnUpdateNoticeDismiss");
+    const btnTryLatin = document.getElementById("btnUpdateNoticeTryLatin");
+
+    if (setLabel) setLabel.textContent = isEn ? "🔔 What's New" : "🔔 업데이트 소식";
+    if (setSub) setSub.textContent = isEn ? "Latin (Latina) prayer support & improvements" : "라틴어(Latina) 기도문 추가 및 개선 안내";
+    if (setBtn) setBtn.textContent = isEn ? "View" : "보기";
+
+    if (title) {
+      title.innerHTML = isEn
+        ? "<span>✨</span> <span>Latin (Latina) Prayers Added</span>"
+        : "<span>✨</span> <span>라틴어(Latina) 기도문이 추가되었습니다</span>";
+    }
+    if (item1Title) {
+      item1Title.textContent = isEn
+        ? "🌐 3 Prayer Languages (Korean · English · Latina)"
+        : "🌐 3개 언어 기도 지원 (한국어 · English · Latina)";
+    }
+    if (item1Desc) {
+      item1Desc.innerHTML = isEn
+        ? "You can now pray both the Holy Rosary and the Chaplet of Divine Mercy in <strong>Latin</strong> (<em>Ave Maria, Pater Noster, Salve Regina</em>, etc.).<br>Switch anytime with the top language button (<strong>🌐</strong>) or in Settings."
+        : "성모 묵주기도와 하느님 자비의 기도를 이제 <strong>라틴어 원문</strong>(<em>Ave Maria, Pater Noster, Salve Regina</em> 등)으로 바칠 수 있습니다.<br>상단 언어 버튼(<strong>🌐</strong>) 또는 설정 메뉴에서 언제든 전환해 보세요.";
+    }
+    if (item2Title) {
+      item2Title.textContent = isEn
+        ? "🙏 Keep Selected Language When Resuming"
+        : "🙏 기도 이어하기 언어 유지 개선";
+    }
+    if (item2Desc) {
+      item2Desc.textContent = isEn
+        ? "When resuming a saved prayer, your currently selected prayer language is preserved seamlessly."
+        : "저장된 기도를 이어서 바칠 때도 현재 선택한 기도 언어가 그대로 유지되도록 개선했습니다.";
+    }
+    if (footnote) {
+      footnote.textContent = isEn
+        ? "This notice appears once. You can reopen it anytime in Settings → What's New."
+        : "이 안내는 한 번만 표시되며, 설정 → 업데이트 소식에서 다시 볼 수 있습니다.";
+    }
+    if (btnDismiss) btnDismiss.textContent = isEn ? "OK" : "확인";
+    if (btnTryLatin) {
+      const isLa = this.settings.lang === "la";
+      btnTryLatin.textContent = isLa
+        ? (isEn ? "✓ Latina Active" : "✓ Latina 사용 중")
+        : (isEn ? "🌐 Switch to Latina" : "🌐 Latina로 전환해보기");
+    }
   }
 
   readNativeAppInfo() {
@@ -6228,6 +6363,7 @@ showCrucifixKissOverlay(onComplete) {
 
     this.renderHistoryContent();
     this.updateIntroMysteryUI();
+    this.syncUpdateNoticeUI();
   }
 
   // ==========================================
@@ -11531,6 +11667,58 @@ function closeWydModal() {
     }
   } catch(e) {
     console.error("closeWydModal error:", e);
+  }
+}
+
+function markUpdateNoticeSeen() {
+  try {
+    localStorage.setItem("rosary_update_notice_seen_v20261224_latin", "1");
+  } catch(e) {}
+}
+
+function openUpdateNoticeModal(isAuto) {
+  try {
+    markUpdateNoticeSeen();
+    closeAllModalsDirect();
+    if (window.rosaryApp && typeof window.rosaryApp.syncUpdateNoticeUI === "function") {
+      window.rosaryApp.syncUpdateNoticeUI();
+    }
+    var modal = document.getElementById("updateNoticeModal");
+    if (modal) {
+      forceShowModalDirect(modal);
+    }
+  } catch(e) {
+    console.error("openUpdateNoticeModal error:", e);
+  }
+}
+
+function closeUpdateNoticeModal() {
+  try {
+    markUpdateNoticeSeen();
+    var modal = document.getElementById("updateNoticeModal");
+    if (modal) {
+      modal.classList.remove("show");
+      modal.style.setProperty("display", "none", "important");
+      modal.style.removeProperty("visibility");
+      modal.style.removeProperty("opacity");
+      modal.style.removeProperty("pointer-events");
+      modal.style.removeProperty("z-index");
+    }
+  } catch(e) {
+    console.error("closeUpdateNoticeModal error:", e);
+  }
+}
+
+function tryLatinFromUpdateNotice() {
+  try {
+    markUpdateNoticeSeen();
+    if (window.rosaryApp && typeof window.rosaryApp.setLanguage === "function") {
+      window.rosaryApp.setLanguage("la");
+    }
+    closeUpdateNoticeModal();
+  } catch(e) {
+    console.error("tryLatinFromUpdateNotice error:", e);
+    closeUpdateNoticeModal();
   }
 }
 
